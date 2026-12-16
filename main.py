@@ -22,9 +22,11 @@ def picture_bytes() -> bytes:
 
 
 def main() -> None:
-    out = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    out.mkdir(parents=True, exist_ok=True)
-    (out / OUTPUT_NAME).write_bytes(picture_bytes())
+    target = os.path.join(
+        os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"), OUTPUT_NAME
+    )
+    with open(target, "wb") as handle:
+        handle.write(picture_bytes())
 
 
 if __name__ == "__main__":
